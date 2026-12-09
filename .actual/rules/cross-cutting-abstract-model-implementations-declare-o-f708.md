@@ -1,0 +1,49 @@
+---
+version: 2
+name: cross-cutting-abstract-model-implementations-declare-o-f708
+description: "Adoption of openai.types.responses.response_prompt_param for Model Prompt Contracts: Abstract Model Implementations Declare Optional Responsepromptparam"
+metadata:
+  actual:
+    adr_id: f7082877-10ba-4cb4-85f7-23177738e2d5
+    status: accepted
+    candidate_group_id: cc07f1d1-ba95-46e6-b4ec-f8ef1018cdca
+    evidence:
+      source: deep
+  scope:
+    root: .
+    paths:
+      - src/agents/**
+      - "!src/agents/tracing/**"
+---
+
+# Adoption of openai.types.responses.response_prompt_param for Model Prompt Contracts: Abstract Model Implementations Declare Optional Responsepromptparam
+
+Scope: applies to `src/agents/**`; excludes `!src/agents/tracing/**`.
+
+These rules are ALWAYS ACTIVE for:
+- Model provider abstractions and interface contracts defining prompt arguments
+- Prompt resolution, dynamic prompt generation, and serialization utilities
+- Turn execution and input preparation pipelines mediating agent runs
+
+### Rules
+
+- **R-F7082877-001** MUST: Abstract model implementations MUST declare optional ResponsePromptParam arguments in their response generation and streaming signatures.
+
+### Verify
+
+- Discover and execute the project static type checker to verify prompt parameter type compliance across all model interfaces.
+- Discover and run the project test runner to validate prompt conversion and model interaction suites.
+
+**Accept when:**
+
+- The project static type checker reports zero errors regarding prompt parameter types.
+- All unit and integration test suites validating prompt preparation and model execution pass completely.
+
+<enforcement>
+Claude Code MUST NOT skip or defer verification.
+- Verified by: Static type checking executed during automated continuous integration workflows.
+- Verified by: Peer code review verifying adherence to canonical prompt parameter contracts in model adapters.
+- Violation handling: Pull requests introducing divergent prompt schemas or failing type checks are blocked from merging.
+- Violation handling: Type checking failures trigger immediate build failure requiring correction.
+- Exception process: Exceptions require formal architectural review and approval by the platform maintainers, documented with explicit technical justification.
+</enforcement>

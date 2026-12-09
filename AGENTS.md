@@ -1,3 +1,9 @@
+<!-- actual-ai:adr-governance:start -->
+This project's ADRs are managed in Actual AI and synced into `.actual/rules/`.
+
+Install the Actual.AI Plugin for ADR checks on plans and changes in Claude Code: `/plugin marketplace add actual-software/actual-plugin`, then `/plugin install actual@actual-ai` ([setup guide](https://docs.actual.ai/quickstart)).
+<!-- actual-ai:adr-governance:end -->
+
 # Agent Instructions
 
 ## Authority and workflow
